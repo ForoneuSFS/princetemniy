@@ -1,0 +1,260 @@
+:root{
+  --bg:#0A0A0A; --fg:#E5E5E5; --muted:#9BA0A8; --accent:#7A1C1C; --divider:#2A2A2A;
+  --font-title:'Oswald',sans-serif; --font-text:'Roboto Mono',monospace;
+  /* ВСТАВЬ СВОЙ ФОН НИЖЕ: путь к твоей картинке */
+  --hero-bg: url('https://avatars.mds.yandex.net/get-vthumb/4524597/980be0fe04a149ebaee0727bac9b0a7d/564x318_1'); /* ← замени на свой файл */
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-text);line-height:1.6}
+
+/* Header */
+.header{position:fixed;top:0;width:100%;padding:15px 40px;background:#0A0A0A;
+  display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--divider);z-index:1000}
+.logo{font-family:var(--font-title);font-size:20px;letter-spacing:2px}
+.nav{display:flex;gap:20px}
+.nav a{color:var(--fg);text-decoration:none;border-bottom:2px solid transparent;transition:.2s}
+.nav a:hover{border-bottom-color:var(--accent)}
+.burger{display:none;font-size:24px;background:none;border:0;color:var(--fg);cursor:pointer}
+
+/* Hero — фон только твоя картинка + бордовый слой */
+.hero{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(122,28,28,.5), rgba(0,0,0,.9)),
+    var(--hero-bg) center/cover no-repeat;
+  display:flex;justify-content:center;align-items:center;text-align:center;padding:0 20px
+}
+.hero h1{font-family:var(--font-title);font-size:36px;margin-bottom:20px}
+.btn{padding:12px 24px;text-decoration:none;font-weight:700}
+.btn.primary{background:var(--accent);color:var(--fg)}
+.btn.outline{border:2px solid var(--accent);color:var(--fg)}
+
+/* Albums */
+.albums{padding:100px 20px;text-align:center}
+.albums h2{font-family:var(--font-title);margin-bottom:40px}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.album-card{border:2px solid var(--divider);padding:20px;text-transform:uppercase;transition:.2s}
+.album-card:hover{border-color:var(--accent)}
+
+/* Video — один клип */
+.video{padding:100px 20px;text-align:center}
+.video h2{font-family:var(--font-title);margin-bottom:24px}
+.video-single{max-width:720px;margin:0 auto}
+.video-card{
+  position:relative;display:block;border:2px solid var(--divider);height:340px;
+  background:#111; /* сюда можно положить кадр клипа как background-image при желании */
+  text-decoration:none;color:var(--fg);overflow:hidden;transition:.2s
+}
+.video-card:hover{border-color:var(--accent)}
+.video-play{position:absolute;left:24px;bottom:20px;font-size:28px}
+.video-title{position:absolute;left:64px;bottom:20px;font-weight:700}
+.video-note{margin-top:10px;color:var(--muted);font-size:14px}
+
+/* History */
+.history{padding:100px 20px;border-top:2px solid var(--divider);border-bottom:2px solid var(--divider)}
+.history h2{font-family:var(--font-title);margin-bottom:20px}
+.history-grid{display:grid;gap:16px;max-width:900px;margin:0 auto}
+.metric{color:var(--muted)}
+
+/* Footer */
+.footer{padding:40px 20px;text-align:center;background:#000}
+.footer .socials{margin-top:15px}
+.footer a{margin:0 10px;color:var(--muted);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+
+/* Анимация появления */
+section{opacity:0;transform:translateY(40px);transition:.6s ease}
+section.show{opacity:1;transform:translateY(0)}
+
+/* Adaptive */
+@media (max-width:768px){
+  .nav{display:none;flex-direction:column;background:#0A0A0A;position:absolute;top:60px;right:0;width:220px;padding:20px;border-left:2px solid var(--divider);border-bottom:2px solid var(--divider)}
+  .nav.active{display:flex}
+  .burger{display:block}
+  .hero h1{font-size:24px}
+  .video-card{height:220px}
+}
+/* Секция видео */
+.video { padding: 100px 20px; text-align: center; }
+.video h2 { font-family: var(--font-title); margin-bottom: 24px; }
+
+/* Обёртка под адаптив 16:9 (современный способ) */
+.video-wrap {
+  width: min(960px, 94vw);
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--divider);
+  background: #000;
+  overflow: hidden;
+}
+
+/* Сам плеер занимает всю обёртку */
+.video-player {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover; /* аккуратно кадрирует постер/видео */
+}
+
+/* Подпись */
+.video-note { margin-top: 10px; color: var(--muted); font-size: 14px; }
+
+/* Фолбэк для очень старых браузеров без aspect-ratio (опционально) */
+@supports not (aspect-ratio: 16 / 9) {
+  .video-wrap { position: relative; padding-top: 56.25%; }
+  .video-player { position: absolute; inset: 0; }
+}
+/* ====== BLOOD FRAME AROUND VIDEO ====== */
+:root{
+  --blood:#7A0C0C;        /* основной бордовый */
+  --blood-dark:#3B0A0A;   /* тёмные участки крови */
+}
+
+/* Базовая рамка + лёгкая зернистость */
+.video-wrap.blood{
+  position: relative;
+  border-color: var(--blood-dark);
+  box-shadow:
+    inset 0 0 0 2px rgba(0,0,0,.6),
+    0 0 40px rgba(122,12,12,.25);
+  background:
+    radial-gradient(120% 100% at 50% -10%, rgba(122,12,12,.18), transparent 60%) no-repeat,
+    #000;
+  overflow: hidden;
+}
+
+/* Статичные пятна (углы), можно без картинок */
+.video-wrap.blood::before{
+  content:"";
+  position:absolute; inset:-6px;
+  pointer-events:none;
+  background:
+    radial-gradient(120px 90px at 6% 8%,  rgba(122,12,12,.75), transparent 60%) no-repeat,
+    radial-gradient(160px 120px at 96% 10%, rgba(122,12,12,.65), transparent 60%) no-repeat,
+    radial-gradient(140px 110px at 8% 96%, rgba(122,12,12,.55), transparent 60%) no-repeat,
+    radial-gradient(180px 130px at 94% 92%, rgba(122,12,12,.6),  transparent 60%) no-repeat;
+  filter: blur(.4px) saturate(1.05);
+  mix-blend-mode: normal;
+}
+
+/* Текстурка брызг (если есть PNG с прозрачностью) — положи файл и включи строку ниже */
+.video-wrap.blood::after{
+  content:"";
+  position:absolute; inset:-12px;
+  pointer-events:none;
+  /* ЗАМЕНИ путь, если положишь PNG-рамку со сплаттерами */
+  background:
+    url("assets/blood-splatter.png") center/contain no-repeat;
+  opacity:.6;
+}
+
+/* Версия полегче (только градиенты, без PNG) */
+.video-wrap.blood.blood--lite::after{ display:none; }
+
+/* Версия пожёстче (активнее цвет и «укус» по рамке) */
+.video-wrap.blood.blood--heavy{
+  box-shadow:
+    inset 0 0 0 3px rgba(0,0,0,.75),
+    0 0 60px rgba(122,12,12,.35);
+}
+.video-wrap.blood.blood--heavy::before{
+  background:
+    radial-gradient(150px 110px at 6% 8%,  rgba(122,12,12,.9),  transparent 62%) no-repeat,
+    radial-gradient(200px 140px at 96% 10%, rgba(122,12,12,.8), transparent 62%) no-repeat,
+    radial-gradient(170px 130px at 8% 96%, rgba(122,12,12,.7), transparent 62%) no-repeat,
+    radial-gradient(220px 150px at 94% 92%, rgba(122,12,12,.8), transparent 62%) no-repeat;
+}
+
+/* Подтеки — включаются классом .dripping (JS ставит при play) */
+.video-wrap.blood::marker{display:none} /* just to silence validators */
+.video-wrap.blood .drip{
+  position:absolute; top:-120px; width:18px; height:160px; 
+  background:
+    linear-gradient(to bottom, rgba(122,12,12,.0) 0 20%, rgba(122,12,12,.85) 60%, rgba(59,10,10,.95) 100%);
+  border-bottom-left-radius:10px; border-bottom-right-radius:10px;
+  filter: blur(.2px);
+  opacity:0; transform: translateY(-20px);
+  animation: drip 8.8s ease-in infinite;
+}
+.video-wrap.blood .drip:nth-child(1){ left:8%;  animation-delay:.0s; width:14px; }
+.video-wrap.blood .drip:nth-child(2){ left:42%; animation-delay:.8s; width:10px; }
+.video-wrap.blood .drip:nth-child(3){ left:71%; animation-delay:1.6s; width:16px; }
+.video-wrap.blood .drip:nth-child(4){ left:88%; animation-delay:2.2s; width:12px; }
+
+@keyframes drip{
+  0%   { opacity:0; transform: translateY(-20px); }
+  8%   { opacity:.9; }
+  90%  { opacity:.95; }
+  100% { opacity:0; transform: translateY(140px); }
+}
+
+/* Включаем подтеки только когда контейнеру добавлен класс .dripping */
+.video-wrap.blood:not(.dripping) .drip{ display:none; }
+
+/* Уважение prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce){
+  .video-wrap.blood .drip{ display:none !important; }
+}
+/* ===== ALBUM CARDS WITH COVERS ===== */
+.albums{ padding:100px 20px; text-align:center; }
+.albums h2{ font-family:var(--font-title); margin-bottom:40px; }
+
+.album-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+}
+
+.album-card{
+  border:2px solid var(--divider);
+  background:#0D0D0D;
+  display:flex;
+  flex-direction:column;
+  transition:border-color .2s;
+}
+
+.album-card:hover{ border-color:var(--accent); }
+
+/* квадратная обложка без скруглений */
+.album-cover-wrap{
+  aspect-ratio:1/1;         /* держим идеальный квадрат */
+  background:#111;
+  overflow:hidden;
+}
+
+.album-cover{
+  width:100%; height:100%;
+  object-fit:cover; display:block;
+  filter:saturate(.98) contrast(1.05);
+  transition:transform .3s ease;
+}
+
+/* лёгкий zoom при hover, без клоунады */
+.album-card:hover .album-cover{ transform:scale(1.03); }
+
+.album-meta{
+  border-top:2px solid var(--divider);
+  padding:14px 12px;
+  text-align:left;
+}
+
+.album-meta h3{
+  font:600 14px/1.3 var(--font-text);
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  color:var(--fg);
+  margin-bottom:6px;
+}
+
+.album-meta span{
+  font:400 12px/1.2 var(--font-text);
+  color:var(--muted);
+}
+
+/* адаптив: на мобилке — крупнее подписи */
+@media (max-width:768px){
+  .album-grid{ gap:16px; }
+  .album-meta h3{ font-size:13px; }
+  .album-meta span{ font-size:11px; }
+}

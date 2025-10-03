@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Тёмный Принц — официальный сайт фан-лендинга</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="logo">ТЁМНЫЙ ПРИНЦ</div>
+    <nav class="nav">
+      <a href="#hero">Главная</a>
+      <a href="#albums">Альбомы</a>
+      <a href="#video">Клип</a>
+      <a href="#history">История</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="burger" aria-label="Открыть меню">&#9776;</button>
+  </header>
+
+  <!-- ===== HERO (только твой фон) ===== -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <h1>НОВЫЙ РЕЛИЗ — «ОВЕРДОЗ»</h1>
+      <div class="hero-buttons">
+        <a href="#albums" class="btn primary">Слушать</a>
+        <a href="#video" class="btn outline">Смотреть клип</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DISCOGRAPHY ===== -->
+<section id="albums" class="albums">
+  <h2>Дискография</h2>
+
+  <div class="album-grid">
+    <!-- 1 -->
+    <article class="album-card">
+      <div class="album-cover-wrap">
+        <img class="album-cover"
+             src="https://avatars.mds.yandex.net/i?id=62f06aa8474dbad93da6bf96d0ad90e9_l-5234003-images-thumbs&n=13"
+             alt="Отвратительный король — обложка"
+             loading="lazy">
+      </div>
+      <header class="album-meta">
+        <h3>Отвратительный король</h3>
+        <span>2025 · Single</span>
+      </header>
+    </article>
+
+    <!-- 2 -->
+    <article class="album-card">
+      <div class="album-cover-wrap">
+        <img class="album-cover"
+             src="https://avatars.mds.yandex.net/i?id=03cfbf411cc2f9530711a37e4272637df5f4f9e8-5910043-images-thumbs&n=13"
+             alt="Ты че обиделась — обложка"
+             loading="lazy">
+      </div>
+      <header class="album-meta">
+        <h3>Ты че обиделась</h3>
+        <span>2025 · Single</span>
+      </header>
+    </article>
+
+    <!-- 3 -->
+    <article class="album-card">
+      <div class="album-cover-wrap">
+        <img class="album-cover"
+             src="https://avatars.mds.yandex.net/i?id=d16660ce2afd39dba824b803078cf384_l-4357660-images-thumbs&n=13"
+             alt="Гной — обложка"
+             loading="lazy">
+      </div>
+      <header class="album-meta">
+        <h3>Гной</h3>
+        <span>2025 · Single</span>
+      </header>
+    </article>
+
+    <!-- 4 -->
+    <article class="album-card">
+      <div class="album-cover-wrap">
+        <img class="album-cover"
+             src="https://avatars.mds.yandex.net/i?id=3fc6f27ab3d327723007524fb124764f3ea592f3-5358567-images-thumbs&n=13"
+             alt="ПАПА — обложка"
+             loading="lazy">
+      </div>
+      <header class="album-meta">
+        <h3>ПАПА</h3>
+        <span>2024 · Single</span>
+      </header>
+    </article>
+
+    <!-- 5 (альбом) -->
+    <article class="album-card">
+      <div class="album-cover-wrap">
+        <img class="album-cover"
+             src="https://avatars.mds.yandex.net/i?id=b4848f8a634d72c1438a009f6fcdfa5c_l-5312300-images-thumbs&n=13"
+             alt="Мрачные треды — обложка альбома"
+             loading="lazy">
+      </div>
+      <header class="album-meta">
+        <h3>Мрачные треды</h3>
+        <span>2025 · Альбом</span>
+      </header>
+    </article>
+  </div>
+</section>
+
+  <!-- ===== VIDEO (1 клип) ===== -->
+<section id="video" class="video">
+  <h2>Клип</h2>
+
+  <div class="video-wrap blood blood--heavy">
+    <video class="video-player"
+           controls
+           preload="metadata"
+           playsinline
+           poster="assets/overdose-poster.jpg">
+      <source src="overdoze.mp4" type="video/mp4">
+      Ваш браузер не поддерживает тег <code>video</code>.
+    </video>
+  </div>
+</section>
+  <!-- ===== HISTORY (расширено) ===== -->
+  <section id="history" class="history">
+    <h2>История / Биография</h2>
+    <div class="history-grid">
+      <p><strong>Тёмный Принц</strong> — рэп-артист новой саундклауд-волны. Публичной информации мало: в медиа фигурирует имя
+        <em>Артём Алексеевич Бондарев</em>, дата рождения 26 ноября 2005. Предпочитает дистанцию, лицо на фото показывает редко.</p>
+      <p>В 2024–2025 артист стал заметен благодаря синглам «ПАПА», «гной», «ты че обиделась», «отвратительный король» и альбому
+        «мрачные треды». На стримингах активно рекомендуется рядом с tewiq, madk1d, greyrock, silver gloria.</p>
+      <p class="metric">Слушатели на Spotify: **~600K monthly** (осенью 2025, по витринам Spotify/агрегаторам).</p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="contacts" class="footer">
+    <p>© 2025 Тёмный Принц. Неофициальный фан-лендинг для учебного проекта.</p>
+    <div class="socials">
+      <a href="#" aria-label="Spotify">Spotify</a>
+      <a href="#" aria-label="YouTube">YouTube</a>
+      <a href="#" aria-label="VK">VK</a>
+      <a href="#" aria-label="Telegram">Telegram</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
